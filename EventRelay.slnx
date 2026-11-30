@@ -1,11 +1,15 @@
 <Solution>
+  <Folder Name="/.github/" />
+  <Folder Name="/.github/workflows/">
+    <File Path="ci.yml" />
+  </Folder>
   <Folder Name="/src/">
-    <Project Path="src/EventRelay.AppHost/EventRelay.AppHost.csproj" />
-    <Project Path="src/EventRelay.ServiceDefaults/EventRelay.ServiceDefaults.csproj" />
     <Project Path="src/EventRelay.Api/EventRelay.Api.csproj" />
-    <Project Path="src/EventRelay.Worker/EventRelay.Worker.csproj" />
+    <Project Path="src/EventRelay.AppHost/EventRelay.AppHost.csproj" />
     <Project Path="src/EventRelay.Core/EventRelay.Core.csproj" />
     <Project Path="src/EventRelay.Infrastructure/EventRelay.Infrastructure.csproj" />
+    <Project Path="src/EventRelay.ServiceDefaults/EventRelay.ServiceDefaults.csproj" />
+    <Project Path="src/EventRelay.Worker/EventRelay.Worker.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/EventRelay.Core.Tests/EventRelay.Core.Tests.csproj" />
