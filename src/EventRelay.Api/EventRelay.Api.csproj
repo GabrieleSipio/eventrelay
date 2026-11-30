@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EventRelay.Core\EventRelay.Core.csproj" />
+    <ProjectReference Include="..\EventRelay.Infrastructure\EventRelay.Infrastructure.csproj" />
+    <ProjectReference Include="..\EventRelay.ServiceDefaults\EventRelay.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>
