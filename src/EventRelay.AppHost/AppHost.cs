@@ -16,12 +16,13 @@ var messaging = builder.AddRabbitMQ("messaging", rabbitUser, rabbitPassword)
     .WithManagementPlugin()
     .WithLifetime(ContainerLifetime.Persistent);
 
-builder.AddDotnetProject("api", "../EventRelay.Api/EventRelay.Api.csproj")
+var api = builder.AddDotnetProject("api", "../EventRelay.Api/EventRelay.Api.csproj")
+    .WithHttpHealthCheck("/health")
     .WithReference(db).WaitFor(db)
     .WithReference(messaging).WaitFor(messaging);
 
-builder.AddDotnetProject("worker", "../EventRelay.Worker/EventRelay.Worker.csproj")
+var worker = builder.AddDotnetProject("worker", "../EventRelay.Worker/EventRelay.Worker.csproj")
     .WithReference(db).WaitFor(db)
-    .WithReference(messaging).WaitFor(messaging);
+    .WithReference(messaging).WaitFor(messaging).WaitFor(api);
 
 builder.Build().Run();
