@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace EventRelay.Core.Models
+﻿namespace EventRelay.Core.Models
 {
     public class Tenant
     {
